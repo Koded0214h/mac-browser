@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "date": "2026-12-09 17:45",
+    "machine": "Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz (x86_64), 16 GB",
+    "macos": "26.4.1",
+    "settle_s": 15.0,
+    "sample_s": 10.0,
+    "repeat": 1,
+    "warm_profiles": false,
+    "versions": {
+      "browser": "Browser 0.1.0 (Servo 0.8)"
+    }
+  },
+  "results": [
+    {
+      "browser": "browser",
+      "workload": "graphics",
+      "tabs": 1,
+      "tabs_loaded": 1,
+      "time_to_all_loaded_s": 0.79,
+      "load_ms_median": 123.4,
+      "memory_mb_mean": 87.3,
+      "memory_mb_peak": 87.5,
+      "cpu_percent_mean": 137.1,
+      "wakeups_per_sec_mean": 144,
+      "processes": 1,
+      "fps": 30.1,
+      "samples": 10,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "1-browser-graphics",
+          "tab": "0",
+          "ms": "123.4"
+        },
+        {
+          "kind": "fps",
+          "run": "1-browser-graphics",
+          "tab": "0",
+          "fps": "30.1"
+        }
+      ]
+    }
+  ]
+}

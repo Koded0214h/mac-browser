@@ -25,7 +25,18 @@ If dependency resolution fails with `failed to select a version` for a crate tha
 
 `scripts/bundle.sh --universal` builds one app that runs natively on both Intel and Apple Silicon Macs (first run `rustup target add aarch64-apple-darwin`, or `x86_64-apple-darwin` on an Apple Silicon Mac). The other architecture's first build compiles all of Servo again, so it takes a while.
 
-To copy the app to another Mac, zip it with `ditto -c -k --keepParent Browser.app Browser.zip`. The app is only ad-hoc signed, so on the other Mac macOS may refuse to open it at first: right-click it and choose Open, or run `xattr -dr com.apple.quarantine Browser.app`.
+### Download for your website (DMG)
+
+`scripts/dmg.sh` builds `target/release/Browser-<version>.dmg`: a universal app (Intel + Apple Silicon) next to an Applications shortcut, so people drag to install. It also writes a `.sha256` file to publish beside the download.
+
+Without an Apple Developer ID, macOS shows "Apple could not verify Browser" on first open. Users get past it once: try to open the app, then go to System Settings → Privacy & Security and click **Open Anyway** (on macOS 14 and older, right-click → Open also works). To remove the warning for direct downloads (no App Store needed), join the Apple Developer Program, then:
+
+```sh
+xcrun notarytool store-credentials browser-notary --apple-id you@example.com --team-id TEAMID
+DEVELOPER_ID="Developer ID Application: Your Name (TEAMID)" NOTARY_PROFILE=browser-notary scripts/dmg.sh
+```
+
+That signs the app with the hardened runtime (`scripts/entitlements.plist` allows SpiderMonkey's JIT), notarizes the DMG and staples the ticket.
 
 ## Shortcuts
 

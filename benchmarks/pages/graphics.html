@@ -1,0 +1,53 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Graphics</title>
+<!-- Graphics-heavy workload: a full-window canvas animating 1500 particles
+     plus CSS-animated boxes. Reports the frame rate over 10 seconds. -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0e14; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+  .box { position: fixed; width: 60px; height: 60px; border-radius: 12px; opacity: .7;
+         animation: spin 3s linear infinite; }
+  @keyframes spin { from { transform: rotate(0) translateX(0); } 50% { transform: rotate(180deg) translateX(120px); } to { transform: rotate(360deg) translateX(0); } }
+</style>
+<script src="report.js"></script>
+<canvas id="c"></canvas>
+<script>
+  for (let i = 0; i < 24; i++) {
+    const d = document.createElement("div");
+    d.className = "box";
+    d.style.left = (i % 6) * 16 + 4 + "%";
+    d.style.top = Math.floor(i / 6) * 22 + 6 + "%";
+    d.style.background = "hsl(" + i * 15 + ",70%,60%)";
+    d.style.animationDelay = -i * 0.12 + "s";
+    document.body.appendChild(d);
+  }
+  const cv = document.getElementById("c"), g = cv.getContext("2d");
+  let seed = 7;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const ps = [];
+  for (let i = 0; i < 1500; i++) ps.push({ x: rnd(), y: rnd(), vx: (rnd() - .5) * .004, vy: (rnd() - .5) * .004, r: 1 + rnd() * 3, h: rnd() * 360 });
+  let frames = 0, started = null, reported = false;
+  function frame(t) {
+    if (cv.width !== innerWidth) { cv.width = innerWidth; cv.height = innerHeight; }
+    g.fillStyle = "rgba(11,14,20,0.25)"; g.fillRect(0, 0, cv.width, cv.height);
+    for (const p of ps) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > 1) p.vx *= -1;
+      if (p.y < 0 || p.y > 1) p.vy *= -1;
+      g.fillStyle = "hsl(" + p.h + ",80%,65%)";
+      g.beginPath(); g.arc(p.x * cv.width, p.y * cv.height, p.r, 0, 6.283); g.fill();
+    }
+    // Count frames between seconds 2 and 12 after load.
+    if (started === null && t > 2000) started = t;
+    if (started !== null) {
+      frames++;
+      if (!reported && t - started >= 10000) {
+        reported = true;
+        report("fps", { fps: (frames * 1000 / (t - started)).toFixed(1) });
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>

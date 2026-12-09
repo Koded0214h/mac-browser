@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article</title>
+<!-- A typical content page: long text, styles, 8 photos (local JPEGs), a
+     table and comments. Text is generated in the page; nothing comes from
+     the network. -->
+<style>
+  :root { --accent: #3b6fd8; }
+  body { font: 17px/1.6 Georgia, serif; color: #222; margin: 0; background: #fafafa; }
+  header { background: #1d2733; color: #fff; padding: 14px 24px; display: flex; gap: 24px; font: 15px system-ui; }
+  header a { color: #cfd8e3; text-decoration: none; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px; background: #fff; box-shadow: 0 1px 4px #0002; }
+  h1 { font: 700 34px/1.2 system-ui; margin: 8px 0 16px; }
+  h2 { font: 600 22px system-ui; margin-top: 2em; color: var(--accent); }
+  figure { margin: 24px 0; }
+  figure img { width: 100%; height: auto; border-radius: 6px; display: block; }
+  figcaption { font: 13px system-ui; color: #666; margin-top: 6px; }
+  aside { border-left: 4px solid var(--accent); background: #eef3fb; padding: 10px 16px; margin: 20px 0; }
+  table { border-collapse: collapse; width: 100%; font: 14px system-ui; }
+  td, th { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+  tr:nth-child(even) { background: #f4f4f4; }
+  .comments { margin-top: 40px; font: 15px system-ui; }
+  .comment { border-top: 1px solid #eee; padding: 10px 0; }
+  .comment b { color: var(--accent); }
+</style>
+<script src="report.js"></script>
+</head>
+<body>
+<header><b>The Daily Sample</b><a href="#">World</a><a href="#">Tech</a><a href="#">Science</a><a href="#">Culture</a></header>
+<main id="main"></main>
+<script>
+  // Deterministic pseudo-random text so every browser renders the same page.
+  let seed = 12345;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const words = "browser engine memory render layout style script network frame paint thread process cache tab page energy battery window graphics compositor latency request response document element".split(" ");
+  const sentence = () => { const n = 8 + Math.floor(rnd() * 14); let s = []; for (let i = 0; i < n; i++) s.push(words[Math.floor(rnd() * words.length)]); s[0] = s[0][0].toUpperCase() + s[0].slice(1); return s.join(" ") + "."; };
+  const para = () => { let s = []; for (let i = 0; i < 5 + rnd() * 4; i++) s.push(sentence()); return "<p>" + s.join(" ") + "</p>"; };
+  const tab = new URLSearchParams(location.search).get("tab") || "0";
+  let html = "<h1>How browsers spend memory, part " + tab + "</h1>";
+  for (let section = 0; section < 8; section++) {
+    html += "<h2>" + sentence().slice(0, -1) + "</h2>";
+    for (let p = 0; p < 5; p++) html += para();
+    html += "<figure><img src='img/photo-" + section + ".jpg' width='1200' height='600' alt=''><figcaption>" + sentence() + "</figcaption></figure>";
+    if (section % 3 === 1) html += "<aside>" + para() + "</aside>";
+    if (section === 4) {
+      html += "<table><tr><th>Engine</th><th>Tabs</th><th>Memory</th><th>CPU</th></tr>";
+      for (let r = 0; r < 12; r++) html += "<tr><td>" + words[r] + "</td><td>" + (r * 5) + "</td><td>" + Math.floor(rnd() * 900) + " MB</td><td>" + (rnd() * 30).toFixed(1) + "%</td></tr>";
+      html += "</table>";
+    }
+  }
+  html += "<section class='comments'><h2>Comments</h2>";
+  for (let c = 0; c < 40; c++) html += "<div class='comment'><b>reader" + c + "</b> " + sentence() + " " + sentence() + "</div>";
+  document.getElementById("main").innerHTML = html + "</section>";
+</script>
+</body>
+</html>

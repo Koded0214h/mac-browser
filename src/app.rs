@@ -96,7 +96,7 @@ const CAPTURE_LOAD_TIMEOUT: Duration = Duration::from_secs(30);
 pub enum App {
     Initial {
         proxy: EventLoopProxy<AppEvent>,
-        start_url: Option<Url>,
+        start_urls: Vec<Url>,
         capture: Option<Capture>,
         devtools: bool,
     },
@@ -107,13 +107,13 @@ pub enum App {
 impl App {
     pub fn new(
         event_loop: &EventLoop<AppEvent>,
-        start_url: Option<Url>,
+        start_urls: Vec<Url>,
         capture: Option<Capture>,
         devtools: bool,
     ) -> Self {
         Self::Initial {
             proxy: event_loop.create_proxy(),
-            start_url,
+            start_urls,
             capture,
             devtools,
         }
@@ -406,14 +406,22 @@ impl BrowserWindow {
 
     /// Open the first tabs: the command-line URL if given, else whatever
     /// the startup preference says.
-    fn open_startup_tabs(&self, url: Option<Url>) {
+    fn open_startup_tabs(&self, urls: Vec<Url>) {
         self.restoring.set(true);
         let prefs = self.prefs.borrow().clone();
         let homepage = Url::parse(&prefs.homepage)
             .unwrap_or_else(|_| navigation::resolve_input(navigation::DEFAULT_START_URL));
-        match (url, prefs.startup) {
-            (Some(url), _) => self.open_tab(url, false),
-            (None, StartupBehavior::RestoreSession) => {
+        match (urls.is_empty(), prefs.startup) {
+            (false, _) => {
+                // All load now (like other browsers); the first is shown.
+                for url in urls {
+                    let meta = TabMeta { id: self.new_tab_id(), url: Some(url.to_string()), loading: true, ..Default::default() };
+                    let webview = self.build_webview(WebViewBuilder::new(&self.servo, self.webview_context.clone()).url(url));
+                    self.tabs.borrow_mut().push(Some(webview), meta);
+                }
+                self.activate_tab(0);
+            },
+            (true, StartupBehavior::RestoreSession) => {
                 let session = self.storage.as_ref().map(|s| s.load_session()).unwrap_or_default();
                 let urls: Vec<Url> = session.tabs.iter().filter_map(|t| Url::parse(&t.url).ok()).collect();
                 info!("restoring {} tab(s)", urls.len());
@@ -435,8 +443,8 @@ impl BrowserWindow {
                     self.activate_tab(session.active_index.min(count - 1));
                 }
             },
-            (None, StartupBehavior::Homepage) => self.open_tab(homepage, false),
-            (None, StartupBehavior::Blank) => self.open_tab(Url::parse(NEW_TAB_URL).unwrap(), true),
+            (true, StartupBehavior::Homepage) => self.open_tab(homepage, false),
+            (true, StartupBehavior::Blank) => self.open_tab(Url::parse(NEW_TAB_URL).unwrap(), true),
         }
         self.restoring.set(false);
         self.save_session();
@@ -953,6 +961,10 @@ impl BrowserWindow {
 
     fn redraw(&self) {
         let started = Instant::now();
+        if std::env::var_os("BROWSER_TRACE_REDRAW").is_some() {
+            let causes = self.egui.borrow().egui_ctx.repaint_causes();
+            info!("redraw: needs_paint={} causes={causes:?}", self.needs_paint.get());
+        }
         if let Err(e) = self.window_context.make_current() {
             warn!("could not make GL context current: {e:?}");
             return;
@@ -1408,7 +1420,7 @@ impl BrowserWindow {
 
 impl ApplicationHandler<AppEvent> for App {
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
-        let Self::Initial { proxy, start_url, capture, devtools: open_devtools } = self else {
+        let Self::Initial { proxy, start_urls, capture, devtools: open_devtools } = self else {
             return;
         };
 
@@ -1525,7 +1537,7 @@ impl ApplicationHandler<AppEvent> for App {
             timing_poll_pending: Cell::new(false),
         });
 
-        state.open_startup_tabs(start_url.take());
+        state.open_startup_tabs(std::mem::take(start_urls));
         state.apply_debug_ui();
         *self = Self::Running(state);
     }

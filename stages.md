@@ -125,7 +125,9 @@ Target: macOS Intel (x86_64), Rust stable, Servo embedded as a library.
 - Capture requests through `load_web_resource` / devtools hooks: URL, method, status, timing, size.
 - Filter by resource type; group by tab.
 
-## Stage 9: Benchmarking (PRD Milestone 5)
+## Stage 9: Benchmarking (PRD Milestone 5) 🧪 first results in
+
+> **Progress:** `benchmarks/run.py` runs idle, 10/25/50-tab and graphics workloads against Brave and Firefox with warmed throwaway profiles and local pages; results in `benchmarks/results/`. First findings (2026-12-09, Intel i9): least memory at 10 tabs and less than Brave at every size; Firefox is lighter at 25+ tabs; idle CPU ~5% vs ~0–2% for the others (remaining wakeups spread over Servo's threads, not yet attributed). Tried stopping surfman's display link while idle; reverted because it halved animation frame rate.
 
 **Goal:** reproducible comparisons with Brave and Firefox.
 
@@ -133,7 +135,9 @@ Target: macOS Intel (x86_64), Rust stable, Servo embedded as a library.
 - A harness that samples RSS/CPU/energy for each browser on the same hardware and writes the results to `benchmarks/`.
 - Optimization passes based on the results.
 
-## Stage 10: Alpha Packaging (PRD Milestone 6) (partly done: `scripts/bundle.sh` builds Browser.app with icon)
+## Stage 10: Alpha Packaging (PRD Milestone 6) (partly done)
+
+> **Progress:** `scripts/bundle.sh [--universal]` builds Browser.app (Intel + Apple Silicon); `scripts/dmg.sh` builds a drag-to-install DMG and signs/notarizes it when a Developer ID is configured. Crash pass: fixed a Servo WebGL finalizer panic that aborted the whole app (`patches/servo-script`, regression page `tests/pages/webgl-vao-gc.html`). Next: per-tab content processes so one page can't take the browser down.
 
 **Goal:** an installable macOS Intel build.
 

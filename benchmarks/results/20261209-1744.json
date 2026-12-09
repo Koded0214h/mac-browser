@@ -1,0 +1,1857 @@
+{
+  "meta": {
+    "date": "2026-12-09 17:44",
+    "machine": "Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz (x86_64), 16 GB",
+    "macos": "26.4.1",
+    "settle_s": 15,
+    "sample_s": 30,
+    "repeat": 1,
+    "warm_profiles": true,
+    "versions": {
+      "browser": "Browser 0.1.0 (Servo 0.8)",
+      "brave": "Brave 151.1.93.136",
+      "firefox": "Firefox 162.0"
+    }
+  },
+  "results": [
+    {
+      "browser": "browser",
+      "workload": "idle",
+      "tabs": 1,
+      "tabs_loaded": 1,
+      "time_to_all_loaded_s": 0.77,
+      "load_ms_median": 73.5,
+      "memory_mb_mean": 62.4,
+      "memory_mb_peak": 62.4,
+      "cpu_percent_mean": 4.8,
+      "wakeups_per_sec_mean": 82,
+      "processes": 1,
+      "fps": null,
+      "samples": 29,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "1-browser-idle",
+          "tab": "0",
+          "ms": "73.5"
+        }
+      ]
+    },
+    {
+      "browser": "brave",
+      "workload": "idle",
+      "tabs": 1,
+      "tabs_loaded": 1,
+      "time_to_all_loaded_s": 2.79,
+      "load_ms_median": 972.7,
+      "memory_mb_mean": 276.5,
+      "memory_mb_peak": 315.9,
+      "cpu_percent_mean": 0.1,
+      "wakeups_per_sec_mean": 3,
+      "processes": 6,
+      "fps": null,
+      "samples": 29,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "2-brave-idle",
+          "tab": "0",
+          "ms": "972.7"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "workload": "idle",
+      "tabs": 1,
+      "tabs_loaded": 1,
+      "time_to_all_loaded_s": 3.8,
+      "load_ms_median": 720.0,
+      "memory_mb_mean": 587.7,
+      "memory_mb_peak": 598.9,
+      "cpu_percent_mean": 1.6,
+      "wakeups_per_sec_mean": 5,
+      "processes": 10,
+      "fps": null,
+      "samples": 29,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "3-firefox-idle",
+          "tab": "0",
+          "ms": "720.0"
+        }
+      ]
+    },
+    {
+      "browser": "browser",
+      "workload": "tabs-10",
+      "tabs": 10,
+      "tabs_loaded": 10,
+      "time_to_all_loaded_s": 2.33,
+      "load_ms_median": 1508.4,
+      "memory_mb_mean": 378.0,
+      "memory_mb_peak": 378.0,
+      "cpu_percent_mean": 5.8,
+      "wakeups_per_sec_mean": 82,
+      "processes": 1,
+      "fps": null,
+      "samples": 28,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "4-browser-tabs-10",
+          "tab": "0",
+          "ms": "338.3"
+        },
+        {
+          "kind": "load",
+          "run": "4-browser-tabs-10",
+          "tab": "6",
+          "ms": "1428.7"
+        },
+        {
+          "kind": "load",
+          "run": "4-browser-tabs-10",
+          "tab": "9",
+          "ms": "1437.3"
+        },
+        {
+          "kind": "load",
+          "run": "4-browser-tabs-10",
+          "tab": "8",
+          "ms": "1450.5"
+        },
+        {
+          "kind": "load",
+          "run": "4-browser-tabs-10",
+          "tab": "7",
+          "ms": "1458.6"
+        },
+        {
+          "kind": "load",
+          "run": "4-browser-tabs-10",
+          "tab": "1",
+          "ms": "1558.4"
+        },
+        {
+          "kind": "load",
+          "run": "4-browser-tabs-10",
+          "tab": "5",
+          "ms": "1558.3"
+        },
+        {
+          "kind": "load",
+          "run": "4-browser-tabs-10",
+          "tab": "2",
+          "ms": "1558.5"
+        },
+        {
+          "kind": "load",
+          "run": "4-browser-tabs-10",
+          "tab": "3",
+          "ms": "1558.6"
+        },
+        {
+          "kind": "load",
+          "run": "4-browser-tabs-10",
+          "tab": "4",
+          "ms": "1558.5"
+        }
+      ]
+    },
+    {
+      "browser": "brave",
+      "workload": "tabs-10",
+      "tabs": 10,
+      "tabs_loaded": 10,
+      "time_to_all_loaded_s": 4.12,
+      "load_ms_median": 2346.9,
+      "memory_mb_mean": 617.5,
+      "memory_mb_peak": 668.1,
+      "cpu_percent_mean": 0.3,
+      "wakeups_per_sec_mean": 9,
+      "processes": 15,
+      "fps": null,
+      "samples": 28,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "5-brave-tabs-10",
+          "tab": "0",
+          "ms": "2074.7"
+        },
+        {
+          "kind": "load",
+          "run": "5-brave-tabs-10",
+          "tab": "1",
+          "ms": "2358.9"
+        },
+        {
+          "kind": "load",
+          "run": "5-brave-tabs-10",
+          "tab": "2",
+          "ms": "2351.5"
+        },
+        {
+          "kind": "load",
+          "run": "5-brave-tabs-10",
+          "tab": "4",
+          "ms": "2334.2"
+        },
+        {
+          "kind": "load",
+          "run": "5-brave-tabs-10",
+          "tab": "9",
+          "ms": "2308.8"
+        },
+        {
+          "kind": "load",
+          "run": "5-brave-tabs-10",
+          "tab": "3",
+          "ms": "2385.4"
+        },
+        {
+          "kind": "load",
+          "run": "5-brave-tabs-10",
+          "tab": "7",
+          "ms": "2342.3"
+        },
+        {
+          "kind": "load",
+          "run": "5-brave-tabs-10",
+          "tab": "6",
+          "ms": "2354.0"
+        },
+        {
+          "kind": "load",
+          "run": "5-brave-tabs-10",
+          "tab": "5",
+          "ms": "2369.1"
+        },
+        {
+          "kind": "load",
+          "run": "5-brave-tabs-10",
+          "tab": "8",
+          "ms": "2330.5"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "workload": "tabs-10",
+      "tabs": 10,
+      "tabs_loaded": 10,
+      "time_to_all_loaded_s": 4.6,
+      "load_ms_median": 1362.5,
+      "memory_mb_mean": 613.5,
+      "memory_mb_peak": 618.9,
+      "cpu_percent_mean": 1.6,
+      "wakeups_per_sec_mean": 12,
+      "processes": 13,
+      "fps": null,
+      "samples": 28,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "6-firefox-tabs-10",
+          "tab": "8",
+          "ms": "1127.0"
+        },
+        {
+          "kind": "load",
+          "run": "6-firefox-tabs-10",
+          "tab": "4",
+          "ms": "1151.0"
+        },
+        {
+          "kind": "load",
+          "run": "6-firefox-tabs-10",
+          "tab": "0",
+          "ms": "1401.0"
+        },
+        {
+          "kind": "load",
+          "run": "6-firefox-tabs-10",
+          "tab": "2",
+          "ms": "1343.0"
+        },
+        {
+          "kind": "load",
+          "run": "6-firefox-tabs-10",
+          "tab": "5",
+          "ms": "1444.0"
+        },
+        {
+          "kind": "load",
+          "run": "6-firefox-tabs-10",
+          "tab": "6",
+          "ms": "1382.0"
+        },
+        {
+          "kind": "load",
+          "run": "6-firefox-tabs-10",
+          "tab": "7",
+          "ms": "1296.0"
+        },
+        {
+          "kind": "load",
+          "run": "6-firefox-tabs-10",
+          "tab": "3",
+          "ms": "1301.0"
+        },
+        {
+          "kind": "load",
+          "run": "6-firefox-tabs-10",
+          "tab": "1",
+          "ms": "1537.0"
+        },
+        {
+          "kind": "load",
+          "run": "6-firefox-tabs-10",
+          "tab": "9",
+          "ms": "1523.0"
+        }
+      ]
+    },
+    {
+      "browser": "browser",
+      "workload": "tabs-25",
+      "tabs": 25,
+      "tabs_loaded": 25,
+      "time_to_all_loaded_s": 9.88,
+      "load_ms_median": 1816.7,
+      "memory_mb_mean": 825.2,
+      "memory_mb_peak": 825.2,
+      "cpu_percent_mean": 7.0,
+      "wakeups_per_sec_mean": 82,
+      "processes": 1,
+      "fps": null,
+      "samples": 29,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "19",
+          "ms": "1721.7"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "15",
+          "ms": "1726.2"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "8",
+          "ms": "1743.1"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "4",
+          "ms": "1747.1"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "11",
+          "ms": "1754.5"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "17",
+          "ms": "1752.6"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "5",
+          "ms": "1752.5"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "18",
+          "ms": "1782.8"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "10",
+          "ms": "1781.9"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "16",
+          "ms": "1799.2"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "6",
+          "ms": "1808.4"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "9",
+          "ms": "1746.2"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "24",
+          "ms": "1816.7"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "14",
+          "ms": "1895.0"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "13",
+          "ms": "1903.6"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "21",
+          "ms": "1948.9"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "2",
+          "ms": "1950.1"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "3",
+          "ms": "2354.4"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "20",
+          "ms": "3306.6"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "12",
+          "ms": "5234.5"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "7",
+          "ms": "7161.6"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "0",
+          "ms": "8061.9"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "22",
+          "ms": "9056.3"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "23",
+          "ms": "9052.6"
+        },
+        {
+          "kind": "load",
+          "run": "7-browser-tabs-25",
+          "tab": "1",
+          "ms": "9077.1"
+        }
+      ]
+    },
+    {
+      "browser": "brave",
+      "workload": "tabs-25",
+      "tabs": 25,
+      "tabs_loaded": 25,
+      "time_to_all_loaded_s": 6.6,
+      "load_ms_median": 4142.9,
+      "memory_mb_mean": 1156.8,
+      "memory_mb_peak": 1233.2,
+      "cpu_percent_mean": 0.3,
+      "wakeups_per_sec_mean": 15,
+      "processes": 30,
+      "fps": null,
+      "samples": 28,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "0",
+          "ms": "3309.6"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "3",
+          "ms": "4134.6"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "4",
+          "ms": "4174.2"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "10",
+          "ms": "4101.7"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "8",
+          "ms": "4127.9"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "7",
+          "ms": "4142.9"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "2",
+          "ms": "4243.4"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "1",
+          "ms": "4254.6"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "18",
+          "ms": "4024.6"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "17",
+          "ms": "4089.7"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "24",
+          "ms": "3730.2"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "6",
+          "ms": "4256.9"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "11",
+          "ms": "4195.1"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "13",
+          "ms": "4167.0"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "9",
+          "ms": "4261.6"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "12",
+          "ms": "4225.7"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "15",
+          "ms": "4180.0"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "5",
+          "ms": "4319.3"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "20",
+          "ms": "4071.5"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "16",
+          "ms": "4212.8"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "22",
+          "ms": "4024.6"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "21",
+          "ms": "4062.1"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "19",
+          "ms": "4102.4"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "23",
+          "ms": "3992.3"
+        },
+        {
+          "kind": "load",
+          "run": "8-brave-tabs-25",
+          "tab": "14",
+          "ms": "4292.3"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "workload": "tabs-25",
+      "tabs": 25,
+      "tabs_loaded": 25,
+      "time_to_all_loaded_s": 5.32,
+      "load_ms_median": 1708.0,
+      "memory_mb_mean": 718.0,
+      "memory_mb_peak": 726.5,
+      "cpu_percent_mean": 0.6,
+      "wakeups_per_sec_mean": 9,
+      "processes": 13,
+      "fps": null,
+      "samples": 29,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "4",
+          "ms": "1319.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "0",
+          "ms": "1558.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "8",
+          "ms": "1326.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "20",
+          "ms": "1254.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "24",
+          "ms": "1285.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "12",
+          "ms": "1364.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "16",
+          "ms": "1336.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "22",
+          "ms": "1613.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "21",
+          "ms": "1625.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "15",
+          "ms": "1615.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "2",
+          "ms": "1717.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "1",
+          "ms": "1814.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "11",
+          "ms": "1628.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "14",
+          "ms": "1708.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "13",
+          "ms": "1777.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "7",
+          "ms": "1680.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "10",
+          "ms": "1761.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "23",
+          "ms": "1714.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "6",
+          "ms": "1813.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "17",
+          "ms": "1798.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "19",
+          "ms": "1767.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "9",
+          "ms": "1903.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "18",
+          "ms": "1883.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "3",
+          "ms": "1830.0"
+        },
+        {
+          "kind": "load",
+          "run": "9-firefox-tabs-25",
+          "tab": "5",
+          "ms": "1978.0"
+        }
+      ]
+    },
+    {
+      "browser": "browser",
+      "workload": "tabs-50",
+      "tabs": 50,
+      "tabs_loaded": 50,
+      "time_to_all_loaded_s": 8.11,
+      "load_ms_median": 2137.9,
+      "memory_mb_mean": 1589.4,
+      "memory_mb_peak": 1589.4,
+      "cpu_percent_mean": 7.8,
+      "wakeups_per_sec_mean": 83,
+      "processes": 1,
+      "fps": null,
+      "samples": 29,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "0",
+          "ms": "1154.6"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "9",
+          "ms": "1575.7"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "23",
+          "ms": "1661.6"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "6",
+          "ms": "1787.0"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "7",
+          "ms": "1792.3"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "3",
+          "ms": "1768.3"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "47",
+          "ms": "1735.0"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "4",
+          "ms": "1789.0"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "16",
+          "ms": "1775.6"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "12",
+          "ms": "1794.1"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "49",
+          "ms": "1746.0"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "13",
+          "ms": "1798.6"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "35",
+          "ms": "1871.8"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "36",
+          "ms": "1873.2"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "5",
+          "ms": "1925.0"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "32",
+          "ms": "1881.5"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "10",
+          "ms": "1900.8"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "46",
+          "ms": "1899.6"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "27",
+          "ms": "1924.4"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "22",
+          "ms": "1885.8"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "44",
+          "ms": "1924.3"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "39",
+          "ms": "1995.2"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "20",
+          "ms": "2025.7"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "33",
+          "ms": "1989.4"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "48",
+          "ms": "2136.6"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "19",
+          "ms": "2180.3"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "17",
+          "ms": "2182.8"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "42",
+          "ms": "2139.3"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "37",
+          "ms": "2140.2"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "24",
+          "ms": "2289.2"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "45",
+          "ms": "2306.1"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "25",
+          "ms": "2361.8"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "43",
+          "ms": "2325.1"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "40",
+          "ms": "2361.2"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "38",
+          "ms": "2363.5"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "34",
+          "ms": "2393.1"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "31",
+          "ms": "3258.1"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "28",
+          "ms": "3376.5"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "30",
+          "ms": "3352.9"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "29",
+          "ms": "3359.9"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "11",
+          "ms": "3497.4"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "41",
+          "ms": "5187.6"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "2",
+          "ms": "5241.0"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "14",
+          "ms": "5305.9"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "21",
+          "ms": "5286.2"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "18",
+          "ms": "5318.8"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "8",
+          "ms": "7086.6"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "15",
+          "ms": "7150.9"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "1",
+          "ms": "7166.0"
+        },
+        {
+          "kind": "load",
+          "run": "10-browser-tabs-50",
+          "tab": "26",
+          "ms": "7161.9"
+        }
+      ]
+    },
+    {
+      "browser": "brave",
+      "workload": "tabs-50",
+      "tabs": 50,
+      "tabs_loaded": 50,
+      "time_to_all_loaded_s": 9.49,
+      "load_ms_median": 7038.4,
+      "memory_mb_mean": 2057.7,
+      "memory_mb_peak": 2148.0,
+      "cpu_percent_mean": 0.6,
+      "wakeups_per_sec_mean": 34,
+      "processes": 55,
+      "fps": null,
+      "samples": 28,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "0",
+          "ms": "5552.8"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "4",
+          "ms": "7364.2"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "17",
+          "ms": "7239.9"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "1",
+          "ms": "7503.4"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "5",
+          "ms": "7464.6"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "2",
+          "ms": "7496.0"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "9",
+          "ms": "7403.4"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "7",
+          "ms": "7442.8"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "3",
+          "ms": "7492.2"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "6",
+          "ms": "7460.3"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "14",
+          "ms": "7353.2"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "8",
+          "ms": "7434.8"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "13",
+          "ms": "7369.2"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "16",
+          "ms": "7328.6"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "15",
+          "ms": "7349.4"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "20",
+          "ms": "7222.1"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "21",
+          "ms": "7210.4"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "23",
+          "ms": "7120.1"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "26",
+          "ms": "6984.7"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "10",
+          "ms": "7432.1"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "12",
+          "ms": "7407.0"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "11",
+          "ms": "7421.5"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "19",
+          "ms": "7301.9"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "28",
+          "ms": "6951.0"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "22",
+          "ms": "7194.2"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "34",
+          "ms": "6739.8"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "29",
+          "ms": "6863.2"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "27",
+          "ms": "6976.0"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "31",
+          "ms": "6830.7"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "25",
+          "ms": "7092.1"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "18",
+          "ms": "7327.0"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "38",
+          "ms": "6606.2"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "43",
+          "ms": "6450.9"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "39",
+          "ms": "6588.0"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "45",
+          "ms": "6394.4"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "42",
+          "ms": "6508.7"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "40",
+          "ms": "6565.0"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "30",
+          "ms": "6855.5"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "46",
+          "ms": "6379.4"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "48",
+          "ms": "6339.7"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "49",
+          "ms": "6316.4"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "41",
+          "ms": "6553.4"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "32",
+          "ms": "6861.1"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "36",
+          "ms": "6690.8"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "47",
+          "ms": "6384.6"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "37",
+          "ms": "6671.6"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "24",
+          "ms": "7174.4"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "44",
+          "ms": "6440.5"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "35",
+          "ms": "6761.4"
+        },
+        {
+          "kind": "load",
+          "run": "11-brave-tabs-50",
+          "tab": "33",
+          "ms": "6859.2"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "workload": "tabs-50",
+      "tabs": 50,
+      "tabs_loaded": 50,
+      "time_to_all_loaded_s": 6.35,
+      "load_ms_median": 2341.0,
+      "memory_mb_mean": 797.5,
+      "memory_mb_peak": 833.7,
+      "cpu_percent_mean": 5.2,
+      "wakeups_per_sec_mean": 20,
+      "processes": 13,
+      "fps": null,
+      "samples": 28,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "44",
+          "ms": "1423.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "48",
+          "ms": "1398.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "0",
+          "ms": "1915.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "8",
+          "ms": "1726.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "4",
+          "ms": "1762.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "36",
+          "ms": "1639.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "16",
+          "ms": "1767.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "12",
+          "ms": "1795.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "28",
+          "ms": "1691.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "40",
+          "ms": "1618.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "24",
+          "ms": "1721.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "32",
+          "ms": "1668.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "20",
+          "ms": "1756.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "9",
+          "ms": "2222.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "31",
+          "ms": "2073.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "47",
+          "ms": "2029.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "33",
+          "ms": "2119.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "14",
+          "ms": "2270.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "37",
+          "ms": "2141.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "3",
+          "ms": "2201.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "2",
+          "ms": "2339.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "41",
+          "ms": "2165.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "23",
+          "ms": "2231.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "11",
+          "ms": "2289.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "10",
+          "ms": "2381.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "49",
+          "ms": "2210.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "7",
+          "ms": "2343.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "26",
+          "ms": "2360.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "5",
+          "ms": "2540.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "27",
+          "ms": "2372.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "22",
+          "ms": "2433.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "6",
+          "ms": "2528.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "15",
+          "ms": "2437.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "13",
+          "ms": "2544.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "34",
+          "ms": "2464.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "19",
+          "ms": "2488.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "29",
+          "ms": "2537.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "38",
+          "ms": "2529.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "43",
+          "ms": "2506.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "17",
+          "ms": "2667.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "30",
+          "ms": "2631.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "1",
+          "ms": "2833.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "39",
+          "ms": "2581.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "46",
+          "ms": "2579.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "21",
+          "ms": "2740.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "18",
+          "ms": "2765.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "45",
+          "ms": "2633.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "25",
+          "ms": "2766.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "35",
+          "ms": "2805.0"
+        },
+        {
+          "kind": "load",
+          "run": "12-firefox-tabs-50",
+          "tab": "42",
+          "ms": "2764.0"
+        }
+      ]
+    },
+    {
+      "browser": "browser",
+      "workload": "graphics",
+      "tabs": 1,
+      "tabs_loaded": 1,
+      "time_to_all_loaded_s": 0.79,
+      "load_ms_median": 130.6,
+      "memory_mb_mean": 86.8,
+      "memory_mb_peak": 87.5,
+      "cpu_percent_mean": 82.4,
+      "wakeups_per_sec_mean": 127,
+      "processes": 1,
+      "fps": 30.1,
+      "samples": 28,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "13-browser-graphics",
+          "tab": "0",
+          "ms": "130.6"
+        },
+        {
+          "kind": "fps",
+          "run": "13-browser-graphics",
+          "tab": "0",
+          "fps": "30.1"
+        }
+      ]
+    },
+    {
+      "browser": "brave",
+      "workload": "graphics",
+      "tabs": 1,
+      "tabs_loaded": 1,
+      "time_to_all_loaded_s": 3.57,
+      "load_ms_median": 1241.6,
+      "memory_mb_mean": 318.7,
+      "memory_mb_peak": 340.5,
+      "cpu_percent_mean": 42.1,
+      "wakeups_per_sec_mean": 185,
+      "processes": 6,
+      "fps": 60.1,
+      "samples": 28,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "14-brave-graphics",
+          "tab": "0",
+          "ms": "1241.6"
+        },
+        {
+          "kind": "fps",
+          "run": "14-brave-graphics",
+          "tab": "0",
+          "fps": "60.1"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "workload": "graphics",
+      "tabs": 1,
+      "tabs_loaded": 1,
+      "time_to_all_loaded_s": 3.85,
+      "load_ms_median": 758.0,
+      "memory_mb_mean": 641.2,
+      "memory_mb_peak": 658.7,
+      "cpu_percent_mean": 95.0,
+      "wakeups_per_sec_mean": 107,
+      "processes": 10,
+      "fps": 60.1,
+      "samples": 28,
+      "page_reports": [
+        {
+          "kind": "load",
+          "run": "15-firefox-graphics",
+          "tab": "0",
+          "ms": "758.0"
+        },
+        {
+          "kind": "fps",
+          "run": "15-firefox-graphics",
+          "tab": "0",
+          "fps": "60.1"
+        }
+      ]
+    }
+  ]
+}
