@@ -23,6 +23,10 @@ If dependency resolution fails with `failed to select a version` for a crate tha
 
 `scripts/bundle.sh` builds `target/release/Browser.app` (name and icon in the menu bar and Dock). Open it with `open target/release/Browser.app`, or drag it into /Applications.
 
+`scripts/bundle.sh --universal` builds one app that runs natively on both Intel and Apple Silicon Macs (first run `rustup target add aarch64-apple-darwin`, or `x86_64-apple-darwin` on an Apple Silicon Mac). The other architecture's first build compiles all of Servo again, so it takes a while.
+
+To copy the app to another Mac, zip it with `ditto -c -k --keepParent Browser.app Browser.zip`. The app is only ad-hoc signed, so on the other Mac macOS may refuse to open it at first: right-click it and choose Open, or run `xattr -dr com.apple.quarantine Browser.app`.
+
 ## Shortcuts
 
 | Shortcut | Action |
