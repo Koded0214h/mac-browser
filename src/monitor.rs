@@ -28,6 +28,7 @@ pub struct Monitor {
     pub memory: Option<MemorySnapshot>,
     pub memory_report_pending: bool,
     pub frames: FrameStats,
+    pub network: crate::network::NetworkLog,
     pub console: ConsoleLog,
 }
 
@@ -42,6 +43,7 @@ impl Default for Monitor {
             memory: None,
             memory_report_pending: false,
             frames: FrameStats::default(),
+            network: Default::default(),
             console: ConsoleLog::default(),
         }
     }
@@ -75,6 +77,7 @@ impl Monitor {
 
     pub fn forget_tab(&mut self, tab: u64) {
         self.frames.forget_tab(tab);
+        self.network.forget_tab(tab);
         self.activity.remove(&tab);
     }
 }

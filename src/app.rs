@@ -167,6 +167,9 @@ pub struct BrowserWindow {
     restoring: Cell<bool>,
     /// egui popups drawn over the page; clicks there don't reach the page.
     overlays: RefCell<Vec<egui::Rect>>,
+    /// Resource Timing polling for the Network tab.
+    last_timing_poll: Cell<Option<Instant>>,
+    timing_poll_pending: Cell<bool>,
 }
 
 impl BrowserWindow {
@@ -280,6 +283,26 @@ impl BrowserWindow {
             DevToolsAction::DiscardTab(i) => self.discard_tab(i),
             DevToolsAction::Close => self.set_devtools_open(false),
         }
+    }
+
+    /// Ask the active page for Resource Timing entries it hasn't reported yet.
+    fn poll_resource_timing(&self) {
+        let (Some(webview), Some(tab)) = (self.webview(), self.active_tab_id()) else { return };
+        let cursor = self.monitor.borrow().network.cursor(tab);
+        self.last_timing_poll.set(Some(Instant::now()));
+        self.timing_poll_pending.set(true);
+        let me = self.me.clone();
+        webview.evaluate_javascript(crate::network::timing_script(cursor), move |result| {
+            let Some(state) = me.upgrade() else { return };
+            state.timing_poll_pending.set(false);
+            if let Ok(servo::JSValue::String(json)) = result {
+                let entries = crate::network::parse_timings(&json);
+                if !entries.is_empty() {
+                    state.monitor.borrow_mut().network.apply_timings(tab, entries);
+                    state.window.request_redraw();
+                }
+            }
+        });
     }
 
     /// Load an unloaded tab's page (on activation).
@@ -970,6 +993,18 @@ impl BrowserWindow {
             self.monitor.borrow_mut().frames.push(tab, frame);
         }
 
+        // Read the page's request timings while the Network tab is showing.
+        let network_visible = {
+            let d = self.devtools.borrow();
+            d.open && d.section == Section::Network
+        };
+        if network_visible
+            && !self.timing_poll_pending.get()
+            && self.last_timing_poll.get().is_none_or(|t| t.elapsed() >= Duration::from_secs(1))
+        {
+            self.poll_resource_timing();
+        }
+
         // Keep per-tab memory fresh while the Memory tab is showing it.
         let memory_visible = {
             let d = self.devtools.borrow();
@@ -1294,6 +1329,36 @@ impl WebViewDelegate for BrowserWindow {
         }
     }
 
+    fn load_web_resource(&self, webview: WebView, load: servo::WebResourceLoad) {
+        // Observe only: dropping `load` lets the request continue untouched.
+        let Some(tab) = self.tab_id(&webview) else { return };
+        let r = load.request();
+        let headers = r
+            .headers
+            .iter()
+            .map(|(k, v)| {
+                let value = String::from_utf8_lossy(v.as_bytes());
+                (k.as_str().to_owned(), crate::network::redact(k.as_str(), &value))
+            })
+            .collect();
+        self.monitor.borrow_mut().network.on_request(
+            tab,
+            r.method.as_str().to_owned(),
+            r.url.as_str().to_owned(),
+            crate::network::Kind::from_destination(&format!("{:?}", r.destination)),
+            r.is_for_main_frame,
+            r.is_redirect,
+            headers,
+        );
+        let network_visible = {
+            let d = self.devtools.borrow();
+            d.open && d.section == Section::Network
+        };
+        if network_visible {
+            self.window.request_redraw();
+        }
+    }
+
     fn notify_animating_changed(&self, webview: WebView, animating: bool) {
         if let Some(id) = self.tab_id(&webview) {
             self.monitor.borrow_mut().activity_mut(id).set_animating(animating);
@@ -1456,6 +1521,8 @@ impl ApplicationHandler<AppEvent> for App {
             settings: RefCell::new(Settings::default()),
             restoring: Cell::new(false),
             overlays: RefCell::new(Vec::new()),
+            last_timing_poll: Cell::new(None),
+            timing_poll_pending: Cell::new(false),
         });
 
         state.open_startup_tabs(start_url.take());

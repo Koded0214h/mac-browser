@@ -184,9 +184,14 @@ const SVG_GETBBOX_SHIM: &str = r#"
 })();
 "#;
 
+/// The default Resource Timing buffer keeps only 250 entries; raise it so
+/// the Network tab sees every request on big pages.
+const RESOURCE_TIMING_BUFFER: &str =
+    "try { performance.setResourceTimingBufferSize(5000); } catch (e) {}";
+
 pub fn content_manager(servo: &Servo) -> Rc<UserContentManager> {
     let manager = Rc::new(UserContentManager::new(servo));
-    for script in [WEB_ANIMATIONS_SHIM, SVG_GETBBOX_SHIM] {
+    for script in [WEB_ANIMATIONS_SHIM, SVG_GETBBOX_SHIM, RESOURCE_TIMING_BUFFER] {
         manager.add_script(Rc::new(UserScript::new(script.to_owned(), None)));
     }
     manager

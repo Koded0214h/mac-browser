@@ -1,6 +1,6 @@
 //! Developer tools (PRD FR-04, FR-06): the panel you get with Cmd+Opt+I in
 //! other browsers. Console, Performance (browser resource use), Memory
-//! (per-tab), Graphics. Network arrives in Stage 8.
+//! (per-tab), Graphics, Network.
 
 use std::time::Instant;
 
@@ -8,6 +8,7 @@ use browser_resources::ActivityState;
 use egui::{Align, Color32, Layout, Margin, Pos2, Rect, RichText, Sense, Stroke, Ui, pos2, vec2};
 
 use crate::monitor::{Level, Monitor};
+use crate::network::{Kind, Request};
 use crate::theme::{self, ACCENT, BAD, BORDER, GOOD, ORANGE, RAISED, TEXT, TEXT_FAINT, TEXT_MUTED, WARN};
 
 pub const DEFAULT_HEIGHT: f32 = 300.0;
@@ -20,6 +21,7 @@ pub enum Section {
     Performance,
     Memory,
     Graphics,
+    Network,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -39,6 +41,9 @@ pub struct DevTools {
     /// (active) tab by default.
     console_active_tab_only: bool,
     console_filter: String,
+    net_filter: String,
+    net_kind: Option<Kind>,
+    net_selected: Option<u64>,
 }
 
 impl Default for DevTools {
@@ -50,6 +55,9 @@ impl Default for DevTools {
             console_min_level: Level::Log,
             console_active_tab_only: true,
             console_filter: String::new(),
+            net_filter: String::new(),
+            net_kind: None,
+            net_selected: None,
         }
     }
 }
@@ -90,6 +98,7 @@ impl DevTools {
             Ok("performance") => Section::Performance,
             Ok("memory") => Section::Memory,
             Ok("graphics") => Section::Graphics,
+            Ok("network") => Section::Network,
             _ => Section::Console,
         };
         Self {
@@ -114,6 +123,7 @@ impl DevTools {
         match self.section {
             // The console manages its own scrolling (it sticks to the bottom).
             Section::Console => self.console(ui, monitor, tabs, now),
+            Section::Network => self.network(ui, monitor, tabs),
             section => {
                 egui::ScrollArea::vertical()
                     .id_salt(section)
@@ -122,7 +132,7 @@ impl DevTools {
                         Section::Performance => performance(ui, monitor, tabs, now),
                         Section::Memory => memory(ui, monitor, tabs, now, &mut actions),
                         Section::Graphics => graphics_section(ui, graphics),
-                        Section::Console => unreachable!(),
+                        Section::Console | Section::Network => unreachable!(),
                     });
             },
         }
@@ -149,13 +159,13 @@ impl DevTools {
                 (Section::Performance, "Performance"),
                 (Section::Memory, "Memory"),
                 (Section::Graphics, "Graphics"),
+                (Section::Network, "Network"),
             ] {
                 let badges = if section == Section::Console { (errors, warnings) } else { (0, 0) };
                 if header_tab(ui, name, self.section == section, true, badges) {
                     self.section = section;
                 }
             }
-            header_tab(ui, "Network", false, false, (0, 0));
 
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 if small_icon_button(ui, "Close DevTools (Cmd+Opt+I)", |p, c, col| {
@@ -251,6 +261,267 @@ impl DevTools {
                 }
             });
     }
+}
+
+impl DevTools {
+    fn network(&mut self, ui: &mut Ui, monitor: &mut Monitor, tabs: &[TabRow]) {
+        // Timing data is polled from the page about once a second.
+        ui.ctx().request_repaint_after(std::time::Duration::from_secs(1));
+        let Some(tab) = tabs.iter().find(|t| t.active).map(|t| t.id) else { return };
+
+        ui.horizontal(|ui| {
+            ui.add(egui::TextEdit::singleline(&mut self.net_filter).hint_text("Filter URLs").desired_width(160.0).margin(vec2(8.0, 3.0)));
+            ui.spacing_mut().item_spacing.x = 2.0;
+            if ui.selectable_label(self.net_kind.is_none(), "All").clicked() {
+                self.net_kind = None;
+            }
+            for kind in Kind::ALL {
+                if ui.selectable_label(self.net_kind == Some(kind), kind.label()).clicked() {
+                    self.net_kind = Some(kind);
+                }
+            }
+            ui.spacing_mut().item_spacing.x = 8.0;
+            ui.add_space(6.0);
+            ui.checkbox(&mut monitor.network.preserve, "Preserve log");
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                if ui.button("Clear").clicked() {
+                    monitor.network.clear(tab);
+                    self.net_selected = None;
+                }
+            });
+        });
+        ui.add_space(4.0);
+
+        let filter = self.net_filter.to_lowercase();
+        let all: Vec<&Request> = monitor.network.for_tab(tab).collect();
+        let shown: Vec<&Request> = all
+            .iter()
+            .copied()
+            .filter(|r| self.net_kind.is_none_or(|k| r.kind == k))
+            .filter(|r| filter.is_empty() || r.url.to_lowercase().contains(&filter))
+            .collect();
+
+        // Summary, like other browsers' status line.
+        let transferred: u64 = all.iter().filter_map(|r| r.timing.as_ref()).map(|t| t.transfer).sum();
+        let resources: u64 = all.iter().filter_map(|r| r.timing.as_ref()).map(|t| t.decoded).sum();
+        let finish = all.iter().filter_map(|r| r.timing.as_ref()).map(|t| t.start_ms + t.duration_ms).fold(0.0, f64::max);
+        // Servo currently reports 0 for every size; say so rather than "0 KB".
+        let sizes = if transferred == 0 && resources == 0 {
+            "sizes not reported by the engine".to_owned()
+        } else {
+            format!("{} transferred  ·  {} resources", bytes(transferred), bytes(resources))
+        };
+        let summary = format!("{} / {} requests  ·  {sizes}  ·  finished in {}", shown.len(), all.len(), ms(finish));
+
+        let selected = self.net_selected.and_then(|id| all.iter().find(|r| r.id == id).copied()).cloned();
+        if let Some(request) = &selected {
+            let mut close = false;
+            egui::Panel::right("net-details")
+                .resizable(true)
+                .default_size(340.0)
+                .size_range(240.0..=700.0)
+                .frame(egui::Frame::NONE.inner_margin(Margin { left: 10, right: 0, top: 0, bottom: 0 }))
+                .show(ui, |ui| close = request_details(ui, request));
+            if close {
+                self.net_selected = None;
+            }
+        }
+
+        ui.label(RichText::new(summary).small().color(TEXT_MUTED));
+        ui.add_space(2.0);
+        if let Some(id) = request_table(ui, &shown, self.net_selected) {
+            self.net_selected = if self.net_selected == Some(id) { None } else { Some(id) };
+        }
+        if all.is_empty() {
+            ui.add_space(16.0);
+            ui.vertical_centered(|ui| {
+                ui.label(RichText::new("Reload the page (Cmd+R) to record its requests.").color(TEXT_FAINT));
+            });
+        }
+    }
+}
+
+fn ms(v: f64) -> String {
+    if v >= 1000.0 { format!("{:.2} s", v / 1000.0) } else { format!("{v:.0} ms") }
+}
+
+fn kind_color(kind: Kind) -> Color32 {
+    match kind {
+        Kind::Document => ACCENT,
+        Kind::Script => WARN,
+        Kind::Style => Color32::from_rgb(0xb0, 0x84, 0xf6),
+        Kind::Image => GOOD,
+        Kind::Font => Color32::from_rgb(0x5f, 0xc8, 0xd8),
+        Kind::Media => ORANGE,
+        Kind::Fetch => Color32::from_rgb(0xe8, 0x7a, 0xb0),
+        Kind::Other => TEXT_MUTED,
+    }
+}
+
+/// The request table; returns the id of a clicked row.
+fn request_table(ui: &mut Ui, requests: &[&Request], selected: Option<u64>) -> Option<u64> {
+    let mut clicked = None;
+    let w = ui.available_width();
+    // Fixed columns, then the waterfall, then the name takes the rest.
+    let cols = [52.0, 64.0, 56.0, 70.0, 64.0];
+    let waterfall_w = (w * 0.22).max(90.0);
+    let name_w = (w - cols.iter().sum::<f32>() - waterfall_w - 8.0).max(120.0);
+    let span = requests
+        .iter()
+        .filter_map(|r| r.timing.as_ref())
+        .map(|t| t.start_ms + t.duration_ms)
+        .fold(1.0, f64::max);
+
+    let header_h = 22.0;
+    let (header, _) = ui.allocate_exact_size(vec2(w, header_h), Sense::hover());
+    let p = ui.painter();
+    p.rect_filled(header, 0.0, RAISED.gamma_multiply(0.5));
+    let mut x = header.left() + 6.0;
+    for (title, width) in [("Name", name_w), ("Method", cols[0]), ("Type", cols[1]), ("Protocol", cols[2]), ("Size", cols[3]), ("Time", cols[4]), ("Waterfall", waterfall_w)] {
+        p.text(pos2(x, header.center().y), egui::Align2::LEFT_CENTER, title, theme::font_medium(11.0), TEXT_MUTED);
+        x += width;
+    }
+
+    let row_h = 22.0;
+    egui::ScrollArea::vertical()
+        .id_salt("net-rows")
+        .auto_shrink([false, false])
+        .stick_to_bottom(true)
+        .show_rows(ui, row_h, requests.len(), |ui, range| {
+            ui.spacing_mut().item_spacing.y = 0.0;
+            for i in range {
+                let r = requests[i];
+                let (row, response) = ui.allocate_exact_size(vec2(w, row_h), Sense::click());
+                let p = ui.painter();
+                if selected == Some(r.id) {
+                    p.rect_filled(row, 0.0, ACCENT.gamma_multiply(0.22));
+                } else if response.hovered() {
+                    p.rect_filled(row, 0.0, RAISED.gamma_multiply(0.8));
+                } else if i % 2 == 1 {
+                    p.rect_filled(row, 0.0, RAISED.gamma_multiply(0.25));
+                }
+                let cy = row.center().y;
+                let mut x = row.left() + 6.0;
+                let cell = |p: &egui::Painter, x: f32, width: f32, text: String, color: Color32, mono: bool| {
+                    let clip = Rect::from_min_max(pos2(x, row.top()), pos2(x + width - 8.0, row.bottom()));
+                    let font = if mono { egui::FontId::monospace(11.0) } else { theme::font(12.0) };
+                    p.with_clip_rect(clip).text(pos2(x, cy), egui::Align2::LEFT_CENTER, text, font, color);
+                };
+                // Name: kind dot + last path segment.
+                p.circle_filled(pos2(x + 3.0, cy), 3.0, kind_color(r.kind));
+                cell(p, x + 12.0, name_w - 12.0, r.short_name(), TEXT, false);
+                x += name_w;
+                cell(p, x, cols[0], r.method.clone(), TEXT_MUTED, false);
+                x += cols[0];
+                cell(p, x, cols[1], r.kind.label().to_owned(), TEXT_MUTED, false);
+                x += cols[1];
+                let t = r.timing.as_ref();
+                cell(p, x, cols[2], t.map(|t| t.protocol.clone()).unwrap_or_default(), TEXT_FAINT, false);
+                x += cols[2];
+                let size = match t {
+                    None => "pending".to_owned(),
+                    Some(t) if t.transfer == 0 && t.decoded > 0 => "(cache)".to_owned(),
+                    Some(t) if t.transfer == 0 => "—".to_owned(),
+                    Some(t) => bytes(t.transfer),
+                };
+                cell(p, x, cols[3], size, if t.is_some() { TEXT } else { TEXT_FAINT }, true);
+                x += cols[3];
+                cell(p, x, cols[4], t.map(|t| ms(t.duration_ms)).unwrap_or_default(), TEXT, true);
+                x += cols[4];
+                // Waterfall bar on the page's timeline.
+                if let Some(t) = t {
+                    let track = Rect::from_min_max(pos2(x, row.top() + 6.0), pos2(x + waterfall_w - 10.0, row.bottom() - 6.0));
+                    let left = track.left() + track.width() * (t.start_ms / span) as f32;
+                    let width = (track.width() * (t.duration_ms / span) as f32).max(2.0);
+                    p.rect_filled(Rect::from_min_size(pos2(left, track.top()), vec2(width, track.height())), 2.0, kind_color(r.kind));
+                }
+                if response.on_hover_text(&r.url).clicked() {
+                    clicked = Some(r.id);
+                }
+            }
+        });
+    clicked
+}
+
+/// Details for the selected request. Returns true if closed.
+fn request_details(ui: &mut Ui, r: &Request) -> bool {
+    let mut close = false;
+    egui::ScrollArea::vertical().id_salt("net-details-scroll").auto_shrink([false, false]).show(ui, |ui| {
+        ui.horizontal(|ui| {
+            ui.label(RichText::new(r.short_name()).font(theme::font_medium(13.0)).color(TEXT));
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                if ui.small_button("×").on_hover_text("Close").clicked() {
+                    close = true;
+                }
+            });
+        });
+        ui.add(egui::Label::new(RichText::new(&r.url).monospace().color(TEXT_MUTED)).wrap().selectable(true));
+        ui.add_space(6.0);
+        kv(ui, "Method", &r.method);
+        kv(ui, "Type", if r.main_frame { "Page (top-level document)" } else { r.kind.label() });
+        if let Some(t) = &r.timing {
+            if !t.protocol.is_empty() {
+                kv(ui, "Protocol", &t.protocol);
+            }
+            kv(ui, "Initiator", &t.initiator);
+            kv(ui, "Transferred", &bytes(t.transfer));
+            kv(ui, "Resource size", &bytes(t.decoded));
+
+            ui.add_space(8.0);
+            ui.label(RichText::new("Timing").font(theme::font_medium(12.5)).color(TEXT));
+            let phases = [
+                ("DNS lookup", t.dns_ms, Color32::from_rgb(0x5f, 0xc8, 0xd8)),
+                ("Connecting", t.connect_ms, ORANGE),
+                ("TLS", t.tls_ms, Color32::from_rgb(0xb0, 0x84, 0xf6)),
+                ("Waiting (TTFB)", t.wait_ms, GOOD),
+                ("Downloading", t.download_ms, ACCENT),
+            ];
+            let total = t.duration_ms.max(1.0);
+            for (name, value, color) in phases {
+                ui.horizontal(|ui| {
+                    ui.allocate_ui_with_layout(vec2(110.0, 18.0), Layout::left_to_right(Align::Center), |ui| {
+                        ui.set_min_width(110.0);
+                        ui.label(RichText::new(name).small().color(TEXT_MUTED));
+                    });
+                    let (bar, _) = ui.allocate_exact_size(vec2((ui.available_width() - 70.0).max(40.0), 8.0), Sense::hover());
+                    ui.painter().rect_filled(bar, 2.0, BORDER.gamma_multiply(0.5));
+                    if let Some(v) = value {
+                        let w = (bar.width() * (v / total) as f32).clamp(2.0, bar.width());
+                        ui.painter().rect_filled(Rect::from_min_size(bar.min, vec2(w, bar.height())), 2.0, color);
+                    }
+                    ui.label(RichText::new(value.map(ms).unwrap_or("—".into())).monospace().small().color(TEXT));
+                });
+            }
+            kv(ui, "Total", &ms(t.duration_ms));
+            if t.transfer == 0 && t.decoded == 0 && t.dns_ms.is_none() {
+                ui.label(
+                    RichText::new("Sizes and phases are hidden for cross-origin requests unless the server sends Timing-Allow-Origin.")
+                        .small()
+                        .color(TEXT_FAINT),
+                );
+            }
+        } else {
+            ui.label(RichText::new("Timing arrives once the request finishes.").small().color(TEXT_FAINT));
+        }
+
+        if !r.headers.is_empty() {
+            ui.add_space(8.0);
+            ui.label(RichText::new("Request headers").font(theme::font_medium(12.5)).color(TEXT));
+            for (k, v) in &r.headers {
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(RichText::new(format!("{k}:")).monospace().small().color(TEXT_MUTED));
+                    ui.add(egui::Label::new(RichText::new(v).monospace().small().color(TEXT)).wrap());
+                });
+            }
+        }
+        ui.add_space(8.0);
+        ui.label(
+            RichText::new("Status codes and response headers aren't exposed by Servo's embedding API yet.")
+                .small()
+                .color(TEXT_FAINT),
+        );
+    });
+    close
 }
 
 fn level_filter_name(level: Level) -> &'static str {

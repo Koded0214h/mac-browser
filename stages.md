@@ -116,7 +116,9 @@ Target: macOS Intel (x86_64), Rust stable, Servo embedded as a library.
 - Graphics: rendering backend, WebGL/WebGPU availability, frame timing.
 - Console output panel (`show_console_message`).
 
-## Stage 8: Network Inspector (PRD Milestone 4: FR-05)
+## Stage 8: Network Inspector (PRD Milestone 4: FR-05) 🧪 built, waiting for your check
+
+> **Progress:** DevTools > Network lists each request of the current tab (method, type, timing, waterfall), with URL filter, type chips, preserve-log, and a details pane (timing phases, request headers with credentials redacted). Requests come from Servo's `load_web_resource` hook; timings from the page's Resource Timing entries, polled once a second while the tab is open. Servo 0.8 doesn't expose status codes, response headers or (in practice) sizes, so those are marked as unavailable.
 
 **Goal:** see what each page requests.
 

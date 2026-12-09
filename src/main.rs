@@ -6,6 +6,7 @@ mod engine_prefs;
 mod input;
 mod monitor;
 mod navigation;
+mod network;
 mod tabs;
 mod settings;
 mod theme;

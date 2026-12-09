@@ -12,6 +12,7 @@ members = ["crates/*"]
 browser-storage = { path = "crates/storage" }
 browser-resources = { path = "crates/resources" }
 servo-base = "=0.8.0"
+serde_json = "1"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
 servo = { version = "0.8.0", features = ["webgl", "webgpu", "subtlecrypto", "brotli-compression-stream"] }
 winit = "0.30.13"
