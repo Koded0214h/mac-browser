@@ -1,0 +1,38 @@
+[package]
+name = "browser"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[workspace]
+members = ["crates/*"]
+
+[dependencies]
+browser-storage = { path = "crates/storage" }
+browser-resources = { path = "crates/resources" }
+servo-base = "=0.8.0"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+servo = { version = "0.8.0", features = ["webgl", "webgpu", "subtlecrypto", "brotli-compression-stream"] }
+winit = "0.30.13"
+egui = { version = "0.38", features = ["default_fonts"] }
+glow = "0.17"
+egui_glow = { version = "0.38", features = ["winit"] }
+egui-winit = { version = "0.38", default-features = false, features = ["clipboard", "links"] }
+euclid = "0.22"
+url = "2.5"
+log = "0.4"
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12", "logging"] }
+
+[profile.release]
+debug = "line-tables-only"
+
+[profile.dev]
+# Servo is unbearably slow unoptimized; optimize dependencies even in dev.
+[profile.dev.package."*"]
+opt-level = 2
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSURL", "NSString"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSWorkspace", "NSScreen"] }
