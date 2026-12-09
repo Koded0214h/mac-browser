@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>WebGL VAO GC stress</title>
+<!-- Regression page for the crash where garbage-collecting a WebGL vertex
+     array object aborted the whole browser (patches/servo-script). Creates
+     VAOs bound to buffers, drops them in random order and churns memory so the
+     GC finalizes VAOs and their buffers together. Title shows progress. -->
+<canvas id="c" width="64" height="64"></canvas>
+<pre id="log"></pre>
+<script>
+  const gl = document.getElementById("c").getContext("webgl2");
+  const log = (t) => { document.getElementById("log").textContent = t; document.title = t; };
+  if (!gl) {
+    log("no webgl2");
+  } else {
+    let round = 0, keep = [];
+    function churn() {
+      for (let i = 0; i < 400; i++) {
+        const vao = gl.createVertexArray();
+        gl.bindVertexArray(vao);
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(16), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        const ebuf = gl.createBuffer();
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ebuf);
+        gl.bindVertexArray(null);
+        // Sometimes delete the buffer explicitly while the VAO still uses it.
+        if (Math.random() < 0.3) gl.deleteBuffer(buf);
+        keep.push(vao);
+      }
+      // Drop a random half of what we hold.
+      keep = keep.filter(() => Math.random() < 0.5);
+      // Garbage to push the GC along.
+      let junk = [];
+      for (let i = 0; i < 20000; i++) junk.push({ a: i, b: "x" + i });
+      round++;
+      log("round " + round + ", live VAOs " + keep.length);
+      setTimeout(churn, 0);
+    }
+    churn();
+  }
+</script>

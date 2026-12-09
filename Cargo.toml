@@ -37,3 +37,8 @@ opt-level = 2
 objc2 = "0.6"
 objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSURL", "NSString"] }
 objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSWorkspace", "NSScreen"] }
+
+[patch.crates-io]
+# Stops a WebGL garbage-collection panic from aborting the app (see
+# patches/servo-script/dom/webgl/vertexarrayobject.rs).
+servo-script = { path = "patches/servo-script" }
